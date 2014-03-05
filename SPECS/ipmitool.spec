@@ -1,7 +1,7 @@
 Name:         ipmitool
 Summary:      Utility for IPMI control
 Version:      1.8.13
-Release:      3%{?dist}
+Release:      7%{?dist}
 License:      BSD
 Group:        System Environment/Base
 URL:          http://ipmitool.sourceforge.net/
@@ -36,6 +36,12 @@ Patch4: cxoem-jb-cx6.patch
 #Patch6: ipmitool-1.8.12-fipsman.patch
 # pending https://sourceforge.net/p/ipmitool/bugs/280/
 Patch7: ipmitool-1.8.13-dualbridgedoc.patch
+# pending http://sourceforge.net/p/ipmitool/bugs/289/
+Patch8: ipmitool-1.8.13-bmc-snmp.patch
+# todo
+Patch9: ipmitool-1.8.13-set-kg-key1.patch
+# todo
+#Patch10: ipmitool-1.8.11-set-kg-key2.patch
 
 %description
 This package contains a utility for interfacing with devices that support
@@ -91,6 +97,9 @@ for the host OS to use.
 #patch5 -p0 -b .fips
 #patch6 -p0 -b .fipsman
 %patch7 -p1 -b .dualbridgedoc
+%patch8 -p1 -b .bmcsnmp
+%patch9 -p1 -b .kg1
+#% p atch10 -p1 -b .kegkey2
 
 for f in AUTHORS ChangeLog; do
     iconv -f iso-8859-1 -t utf8 < ${f} > ${f}.utf8
@@ -182,6 +191,18 @@ install -Dm 755 contrib/bmc-snmp-proxy         %{buildroot}%{_libexecdir}/bmc-sn
 %{_libexecdir}/bmc-snmp-proxy
 
 %changelog
+* Wed Mar 05 2014 Ales Ledvinka <aledvink@redhat.com> - 1.8.13-7
+- Allow setting channel Kg key.
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.8.13-6
+- Mass rebuild 2014-01-24
+
+* Mon Jan 20 2014 Ales Ledvinka <aledvink@redhat.com> 1.8.13-5
+- bmc-snmp-proxy upstream bugfixes.
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.8.13-4
+- Mass rebuild 2013-12-27
+
 * Tue Nov  5 2013 Ales Ledvinka <aledvink@redhat.com> 1.8.13-3
 - Cleanup of dual bridge option.
 
