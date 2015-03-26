@@ -1,7 +1,7 @@
 Name:         ipmitool
 Summary:      Utility for IPMI control
 Version:      1.8.13
-Release:      7%{?dist}
+Release:      8%{?dist}
 License:      BSD
 Group:        System Environment/Base
 URL:          http://ipmitool.sourceforge.net/
@@ -29,7 +29,7 @@ Patch1: ipmitool-1.8.10-ipmievd-init.patch
 Patch2: ipmitool-1.8.10-ipmievd-condrestart.patch
 Patch3: ipmitool-1.8.11-remove-umask0.patch
 # various threads. still pending.
-Patch4: cxoem-jb-cx6.patch
+#Patch4: cxoem-jb-cx6.patch
 # pending
 #Patch5: ipmitool-1.8.12-fips.patch
 # pending
@@ -42,6 +42,7 @@ Patch8: ipmitool-1.8.13-bmc-snmp.patch
 Patch9: ipmitool-1.8.13-set-kg-key1.patch
 # todo
 #Patch10: ipmitool-1.8.11-set-kg-key2.patch
+Patch11: ipmitool-1.8.13-bootparam.patch
 
 %description
 This package contains a utility for interfacing with devices that support
@@ -93,13 +94,14 @@ for the host OS to use.
 %patch1 -p1 -b .ipmievd-init
 %patch2 -p0 -b .condrestart
 %patch3 -p1 -b .umask
-%patch4 -p1 -b .cxoem
+#patch4 -p1 -b .cxoem
 #patch5 -p0 -b .fips
 #patch6 -p0 -b .fipsman
 %patch7 -p1 -b .dualbridgedoc
 %patch8 -p1 -b .bmcsnmp
 %patch9 -p1 -b .kg1
-#% p atch10 -p1 -b .kegkey2
+#patch10 -p1 -b .kegkey2
+%patch11 -p1 -b .bootparam
 
 for f in AUTHORS ChangeLog; do
     iconv -f iso-8859-1 -t utf8 < ${f} > ${f}.utf8
@@ -191,6 +193,9 @@ install -Dm 755 contrib/bmc-snmp-proxy         %{buildroot}%{_libexecdir}/bmc-sn
 %{_libexecdir}/bmc-snmp-proxy
 
 %changelog
+* Mon Mar 09 2015 Ales Ledvinka <aledvink@redhat.com> - 1.8.13-8
+- Chassis boot parameter settings support.
+
 * Wed Mar 05 2014 Ales Ledvinka <aledvink@redhat.com> - 1.8.13-7
 - Allow setting channel Kg key.
 
