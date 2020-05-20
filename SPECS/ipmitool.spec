@@ -3,7 +3,7 @@
 Name:         ipmitool
 Summary:      Utility for IPMI control
 Version:      1.8.18
-Release:      7%{?dist}
+Release:      9%{?dist}
 License:      BSD
 Group:        System Environment/Base
 URL:          http://ipmitool.sourceforge.net/
@@ -36,6 +36,8 @@ Patch10: 0010-ipmitool-1.8.11-bz878614-overname.patch.patch
 Patch15: 0015-ID-390-Support-for-new-Communication-Interface-USB-M.patch
 Patch16: 0016-ipmitool-1.8.18-verbose.patch
 Patch17: 0017-ipmitool-1.8.18-check-input-values.patch
+Patch18: 0018-CVE-2020-5208.patch
+Patch19: 0019-CVE-2020-5208_2.patch
 
 
 %description
@@ -95,6 +97,8 @@ for the host OS to use.
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
+%patch18 -p1
+%patch19 -p1
 
 for f in AUTHORS ChangeLog; do
     iconv -f iso-8859-1 -t utf8 < ${f} > ${f}.utf8
@@ -118,7 +122,9 @@ autoconf
 automake --foreign
 # end: release auto-tools
 
-%configure --disable-dependency-tracking --enable-file-security --disable-intf-free
+%configure \
+    CFLAGS="%{optflags} -fno-strict-aliasing" \
+    --disable-dependency-tracking --enable-file-security --disable-intf-free
 make %{?_smp_mflags}
 
 %install
@@ -186,6 +192,12 @@ install -Dm 755 contrib/bmc-snmp-proxy         %{buildroot}%{_libexecdir}/bmc-sn
 %{_libexecdir}/bmc-snmp-proxy
 
 %changelog
+* Wed Mar 04 2020 Václav Doležal <vdolezal@redhat.com> - 0:1.8.18-9
+- Disable -fstrict-aliasing (RPMDiff issue)
+
+* Tue Mar 03 2020 Václav Doležal <vdolezal@redhat.com> - 0:1.8.18-8
+- Backport fix for CVE-2020-5208
+
 * Tue Feb 06 2018 Josef Ridky <jridky@redhat.com> - 0:1.8.18-7
 - Remove debug prints shown without -v option (#1483163)
 
