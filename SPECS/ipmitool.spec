@@ -1,7 +1,7 @@
 Name:         ipmitool
 Summary:      Utility for IPMI control
 Version:      1.8.18
-Release:      12%{?dist}
+Release:      17%{?dist}
 License:      BSD
 URL:          http://ipmitool.sourceforge.net/
 Source0:      http://downloads.sourceforge.net/project/%{name}/%{name}/%{version}/%{name}-%{version}.tar.bz2
@@ -21,6 +21,10 @@ Patch5:       0005-sensor-id-length.patch
 Patch6:       0006-enable-usb.patch
 Patch7:       0007-check-input.patch
 Patch8:       0008-use-best-cipher.patch
+Patch9:       0009-CVE-2020-5208.patch
+Patch10:      0010-quanta-oem-support.patch
+Patch11:      0011-pef-missing-newline.patch
+Patch12:      0012-lanplus-cipher-retry.patch
 
 BuildRequires: openssl-devel readline-devel ncurses-devel
 %{?systemd_requires}
@@ -180,6 +184,22 @@ install -Dm 755 contrib/bmc-snmp-proxy         %{buildroot}%{_libexecdir}/bmc-sn
 %{_libexecdir}/bmc-snmp-proxy
 
 %changelog
+* Wed Jun 03 2020 Václav Doležal <vdolezal@redhat.com> - 1.8.18-17
+- Disable retry of pre-session "Get cipher suites" command as some
+  BMCs are ignoring it (#1831158)
+
+* Thu Apr 30 2020 Václav Doležal <vdolezal@redhat.com> - 1.8.18-16
+- Fix "ipmitool pef {status,info}" not printing final newline (#1840546)
+
+* Thu Apr 30 2020 Václav Doležal <vdolezal@redhat.com> - 1.8.18-15
+- Backport OEM support for Quanta (#1811941)
+
+* Fri Feb 07 2020 Václav Doležal <vdolezal@redhat.com> - 1.8.18-14
+- Fix memory leak (found by covscan)
+
+* Fri Feb 07 2020 Václav Doležal <vdolezal@redhat.com> - 1.8.18-13
+- Backport fix for CVE-2020-5208 (#1799039)
+
 * Fri Nov 15 2019 Václav Doležal <vdolezal@redhat.com> - 1.8.18-12
 - Disable -fstrict-aliasing (RPMDiff issue)
 
