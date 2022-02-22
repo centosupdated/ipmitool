@@ -3,7 +3,7 @@
 Name:         ipmitool
 Summary:      Utility for IPMI control
 Version:      1.8.18
-Release:      9%{?dist}
+Release:      10%{?dist}
 License:      BSD
 Group:        System Environment/Base
 URL:          http://ipmitool.sourceforge.net/
@@ -33,6 +33,7 @@ Patch4:  0004-ipmitool-1.8.11-set-kg-key.patch.patch
 Patch7:  0007-ipmitool-1.8.11-remove-umask0.patch.patch
 Patch9:  0009-ipmitool-1.8.11-bz1126333-slowswid.patch.patch
 Patch10: 0010-ipmitool-1.8.11-bz878614-overname.patch.patch
+Patch13: 0013-lanplus-Cleanup.-Refix-6dec83ff-fix-be2c0c4b.patch
 Patch15: 0015-ID-390-Support-for-new-Communication-Interface-USB-M.patch
 Patch16: 0016-ipmitool-1.8.18-verbose.patch
 Patch17: 0017-ipmitool-1.8.18-check-input-values.patch
@@ -94,6 +95,7 @@ for the host OS to use.
 %patch7 -p1
 %patch9 -p1
 %patch10 -p1
+%patch13 -p1
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
@@ -192,6 +194,12 @@ install -Dm 755 contrib/bmc-snmp-proxy         %{buildroot}%{_libexecdir}/bmc-sn
 %{_libexecdir}/bmc-snmp-proxy
 
 %changelog
+* Fri Dec 17 2021 Pavel Cahyna <pcahyna@redhat.com> - 0:1.8.18-10
+- Protect against negative values to memmove that caused
+  "ipmitool sol activate" to crash against an IBM DataPower appliance
+  (#1951480) and IP-131 Dayton blades in a SGI ICE-X (#2025519)
+  Cherry-picked from upstream PR#78.
+
 * Wed Mar 04 2020 Václav Doležal <vdolezal@redhat.com> - 0:1.8.18-9
 - Disable -fstrict-aliasing (RPMDiff issue)
 
