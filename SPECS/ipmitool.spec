@@ -4,7 +4,7 @@
 Name:         ipmitool
 Summary:      Utility for IPMI control
 Version:      1.8.18
-Release:      24%{?dist}
+Release:      25%{?dist}
 License:      BSD
 URL:          http://ipmitool.sourceforge.net/
 Source0:      https://github.com/%{name}/%{name}/archive/%{gitname}_%{gitversion}/%{name}-%{version}.tar.gz
@@ -28,6 +28,9 @@ Patch9:       0009-best-cipher.patch
 Patch10:      0010-pef-missing-newline.patch
 Patch11:      0011-expand-sensor-name-column.patch
 Patch12:      0012-CVE-2020-5208.patch
+Patch13:      0013-quanta-oem-support.patch
+Patch14:      0014-lanplus-cipher-retry.patch
+Patch15:      0015-lanplus-Cleanup.-Refix-6dec83ff-fix-be2c0c4b.patch
 
 BuildRequires: openssl-devel readline-devel ncurses-devel
 %{?systemd_requires}
@@ -186,6 +189,10 @@ install -Dm 755 contrib/bmc-snmp-proxy         %{buildroot}%{_libexecdir}/bmc-sn
 %{_libexecdir}/bmc-snmp-proxy
 
 %changelog
+* Mon Feb  7 2022 Pavel Cahyna <pcahyna@redhat.com> - 1.8.18-25
+- Apply changes from RHEL 8 (#1811941, #1831158, #1951480)
+  Resolves: rhbz#2051621
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.8.18-24
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
