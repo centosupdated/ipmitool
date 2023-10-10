@@ -3,7 +3,7 @@
 Name:         ipmitool
 Summary:      Utility for IPMI control
 Version:      1.8.18
-Release:      10%{?dist}
+Release:      11%{?dist}
 License:      BSD
 Group:        System Environment/Base
 URL:          http://ipmitool.sourceforge.net/
@@ -39,6 +39,8 @@ Patch16: 0016-ipmitool-1.8.18-verbose.patch
 Patch17: 0017-ipmitool-1.8.18-check-input-values.patch
 Patch18: 0018-CVE-2020-5208.patch
 Patch19: 0019-CVE-2020-5208_2.patch
+Patch20: 0020-plugins-open-Fix-for-interrupted-select.patch
+Patch21: 0021-open-checking-received-msg-id-against-expectation.patch
 
 
 %description
@@ -101,6 +103,8 @@ for the host OS to use.
 %patch17 -p1
 %patch18 -p1
 %patch19 -p1
+%patch20 -p1
+%patch21 -p1
 
 for f in AUTHORS ChangeLog; do
     iconv -f iso-8859-1 -t utf8 < ${f} > ${f}.utf8
@@ -194,6 +198,12 @@ install -Dm 755 contrib/bmc-snmp-proxy         %{buildroot}%{_libexecdir}/bmc-sn
 %{_libexecdir}/bmc-snmp-proxy
 
 %changelog
+* Wed Aug  9 2023 Pavel Cahyna <pcahyna@redhat.com> - 1.8.18-11
+- Add upstream ipmievd patch to check received msg id against expectation
+  Fixes problem where SEL response is not recognized correctly
+  when SEL request times out
+  Resolves: rhbz#2224569
+
 * Fri Dec 17 2021 Pavel Cahyna <pcahyna@redhat.com> - 0:1.8.18-10
 - Protect against negative values to memmove that caused
   "ipmitool sol activate" to crash against an IBM DataPower appliance
